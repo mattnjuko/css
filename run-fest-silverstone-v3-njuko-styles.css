@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..900&display=swap');
+/* =============================================================================
+   NJUKO CSS - RUN FEST SILVERSTONE (v3) - full website takeover
+   Brand from runfestsilverstone.com: black + white, electric-cyan circuit line, heavy italic
+   extended display type (like the RUN FEST wordmark), checkered-flag motif, Skechers hero art.
+   Light motion: slow hero drift, scrolling checkered strip, cyan ticker, ticket rise-in,
+   shimmering CTA. All motion switches off for prefers-reduced-motion.
+   Edit per edition: --ticker, --includes, --hero-img, --hashtag.
+   Ticket wording (title, date, restrictions, price, closed notice) is njuko content.
+   ============================================================================= */
+:root {
+  --c: #21e1e8; --c-d: #0bb8c0; --k: #000000; --k1: #0b0b0b; --k2: #141414; --k3: #1c1c1c; --w: #ffffff; --g: #f3f3f3; --line: #2a2a2a;
+  --head: 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --hero-img: url('https://production-njuko-v2-upload.s3.amazonaws.com/65743ad7fa27fea8d1c1b855_silverstone-run-fest-2024/65743ad7fa27fea8d1c1b855_background_6XnWWH_Teralon-03157.jpg');
+  --hero-art: url('https://images.squarespace-cdn.com/content/v1/66a9fedae6440b274329fb5f/b2821b37-79e8-4f0c-9900-54eb7c9c9cb4/RFS_W_Full.png');
+  --tb-logo: url('https://images.squarespace-cdn.com/content/v1/66a9fedae6440b274329fb5f/33bb796d-e5b6-4e2f-b5e8-ebcc541da4c1/runfest_white.png');
+  --hero-h: 640px; --tb-h: 76px; --flag-h: 24px;
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%23000'/%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='0' width='12' height='12'/%3E%3Crect x='24' y='0' width='12' height='12'/%3E%3Crect x='12' y='12' width='12' height='12'/%3E%3Crect x='36' y='12' width='12' height='12'/%3E%3C/g%3E%3C/svg%3E");
+  --ticker: 'ENTRIES OPEN MONDAY 30TH NOV 2026   //   21 NOVEMBER 2027   //   SILVERSTONE CIRCUIT   //   4 RACES ON THE F1 TRACK   //   ENTRIES OPEN MONDAY 30TH NOV 2026   //   21 NOVEMBER 2027   //   SILVERSTONE CIRCUIT   //   4 RACES ON THE F1 TRACK   //';
+  --includes: 'EVERY TICKET INCLUDES:   BUFF   +   FINISHER MEDAL   +   CHIP TIMING   +   ENTERTAINMENT   +   FREE PARKING   +   FREE RUNNA TRIAL';
+  --hashtag: '#RUNFESTSILVERSTONE';
+  --accent: #21e1e8; --accent-soft: rgba(33, 225, 232, 0.35); --focus: #000000;
+}
+
+body, #basic-theme, #basic-theme *:not(.mat-icon):not(.material-icons):not([class*="material-icons"]):not(.fa):not([class*="fa-"]):not(i) { font-family: var(--body) !important; -webkit-font-smoothing: antialiased; }
+#basic-theme#basic-theme :is(h1, h2, h3, h4, .section-title, .offer-title, .offer-title *, .offer-price, .offer-price > div) { font-family: var(--head) !important; font-style: italic; font-weight: 900; font-stretch: 125%; }
+.mat-toolbar .mat-icon, .mat-toolbar .material-icons { font-family: 'Material Icons' !important; }
+
+html { background: var(--k1) !important; }
+body { background: transparent !important; color: #111 !important; }
+.mat-sidenav-container, .mat-drawer-container, #basic-theme .mat-sidenav-container { background: var(--k1) !important; color: #111 !important; }
+mat-sidenav-content, .mat-sidenav-content { background: var(--k1) repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 16px) !important; overflow-x: hidden !important; }
+.wrapper, .content { background: transparent !important; }
+test-mode, .test-mode, #basic-theme test-mode, #basic-theme .test-mode { display: none !important; }
+
+/* ---- header: black bar, cyan underline, RUN FEST wordmark ---- */
+.mat-toolbar.mat-primary { background: #000 !important; height: var(--tb-h) !important; min-height: var(--tb-h) !important; padding: 0 clamp(14px, 3vw, 40px) !important; border-bottom: 3px solid var(--c) !important; box-shadow: none !important; position: relative; z-index: 4; }
+.mat-toolbar .branding { background: var(--tb-logo) no-repeat left center / contain !important; height: 54px; width: 130px; }
+.mat-toolbar .branding img { opacity: 0 !important; width: 100% !important; height: 100% !important; }
+.mat-toolbar.mat-primary .nav-button { background: transparent !important; color: #fff !important; text-transform: uppercase !important; letter-spacing: 0.1em !important; font-size: 12px !important; font-weight: 800 !important; font-style: italic; position: relative; }
+.mat-toolbar.mat-primary .nav-button::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.mat-toolbar.mat-primary .nav-button:hover { color: var(--c) !important; background: transparent !important; }
+.mat-toolbar.mat-primary .nav-button:hover::after { transform: scaleX(1); }
+.mat-toolbar.mat-primary .mat-icon, .mat-toolbar.mat-primary .mat-icon-button { color: #fff !important; }
+.mat-toolbar.mat-primary .sign-in-button { background: var(--c) !important; color: #000 !important; border-radius: 0 !important; padding: 0 22px !important; line-height: 42px !important; font-size: 12px !important; font-weight: 900 !important; font-style: italic; letter-spacing: 0.1em !important; text-transform: uppercase !important; transform: skewX(-10deg); }
+.mat-toolbar.mat-primary .sign-in-button:hover { background: #fff !important; }
+.mat-toolbar.mat-primary .cart-icon button, .mat-toolbar.mat-primary .sign-in-icon-button { background: var(--c) !important; }
+.mat-toolbar.mat-primary .cart-icon .mat-icon { color: #000 !important; }
+
+/* ---- hero: group photo drifting under the RUN FEST x Skechers art, checkered strip, cyan ticker ---- */
+mat-sidenav-content .content:has(.competitions-list) { position: relative !important; padding-top: var(--tb-h) !important; }
+mat-sidenav-content .content:has(.competitions-list)::before {
+  content: ''; display: block; box-sizing: border-box; min-height: var(--hero-h);
+  background: var(--hero-art) 50% 52% / min(86%, 860px) auto no-repeat, linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.62) 55%, rgba(0, 0, 0, 0.92) 100%), var(--hero-img) 50% 20% / cover no-repeat, #000;
+  animation: rf-drift 26s ease-in-out infinite alternate;
+}
+mat-sidenav-content .content:has(.competitions-list)::after {
+  content: ''; position: absolute; left: 0; right: 0; top: calc(var(--tb-h) + var(--hero-h) - var(--flag-h)); height: var(--flag-h); z-index: 1; pointer-events: none;
+  background: var(--flag) 0 0 / 48px 24px repeat-x; animation: rf-flag 2.6s linear infinite;
+}
+#basic-theme .logo-edition-above { display: none !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap:has(img) { display: none !important; }
+@keyframes rf-drift { from { background-position: 50% 52%, 0 0, 50% 12%, 0 0; } to { background-position: 50% 48%, 0 0, 50% 38%, 0 0; } }
+@keyframes rf-flag { from { background-position: 0 0; } to { background-position: 48px 0; } }
+@keyframes rf-marq { from { text-indent: 100%; } to { text-indent: -330%; } }
+@keyframes rf-rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes rf-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes rf-pulse { 0% { box-shadow: 0 0 0 0 rgba(33, 225, 232, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(33, 225, 232, 0); } 100% { box-shadow: 0 0 0 0 rgba(33, 225, 232, 0); } }
+@media (max-width: 760px) { :root { --hero-h: 420px; --tb-h: 64px; --flag-h: 16px; } mat-sidenav-content .content:has(.competitions-list)::before { background-size: min(94%, 520px) auto, auto, cover, auto; } mat-sidenav-content .content:has(.competitions-list)::after { background-size: 32px 16px; } @keyframes rf-flag { from { background-position: 0 0; } to { background-position: 32px 0; } } .mat-toolbar .branding { height: 44px; width: 104px; } }
+
+/* ---- ticker + "includes" bar above the races ---- */
+#basic-theme#basic-theme .competitions-list { max-width: 1080px !important; width: 100% !important; margin: 0 auto !important; padding: 0 20px 20px !important; justify-content: center !important; counter-reset: rf; }
+#basic-theme#basic-theme .competitions-list::before { content: var(--ticker); order: -3; display: block; flex: 0 0 100vw; overflow: hidden; white-space: nowrap; background: var(--c); color: #000; font: italic 900 15px/1 var(--head); font-stretch: 125%; letter-spacing: 0.14em; padding: 15px 0; margin: 0 0 34px; animation: rf-marq 40s linear infinite; }
+#basic-theme#basic-theme .competitions-list::after { content: var(--includes); order: -2; display: block; flex: 0 0 100%; box-sizing: border-box; margin: 0 0 34px; padding: 18px 22px; background: var(--k2); border-left: 6px solid var(--c); color: #fff; font: italic 800 13px/1.6 var(--head); font-stretch: 112%; letter-spacing: 0.12em; }
+@media (max-width: 760px) { #basic-theme#basic-theme .competitions-list { padding: 0 14px 20px !important; } #basic-theme#basic-theme .competitions-list::before { font-size: 12px; padding: 12px 0; margin-bottom: 24px; } #basic-theme#basic-theme .competitions-list::after { font-size: 11px; padding: 14px 16px; margin-bottom: 26px; } }
+
+/* ---- ticket: white slab, ghost number, cyan speed panel with the price + CTA ---- */
+#basic-theme#basic-theme .competitions-list > .cardWrap { flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 0 30px !important; }
+#basic-theme#basic-theme .competitions-list > .cardWrap.flip-card { counter-increment: rf; animation: rf-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+#basic-theme#basic-theme .competitions-list > .cardWrap.flip-card:nth-child(n+4) { animation-delay: 0.08s; }
+#basic-theme#basic-theme .competitions-list > .cardWrap.flip-card:nth-child(n+5) { animation-delay: 0.16s; }
+#basic-theme#basic-theme .competitions-list > .cardWrap.flip-card:nth-child(n+6) { animation-delay: 0.24s; }
+#basic-theme#basic-theme .competitions-list > .cardWrap.flip-card:nth-child(n+7) { animation-delay: 0.32s; }
+#basic-theme#basic-theme .competitions-list .flip-card-inner { display: block !important; transform: none !important; height: auto !important; min-height: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+#basic-theme .competitions-list :is(.flip-card-back, .block-cut, .cut, .break, .eye) { display: none !important; }
+#basic-theme#basic-theme .competitions-list .flip-card-front {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) 350px; align-items: stretch; position: relative !important; transform: none !important; height: auto !important; min-height: 0 !important; padding: 0 !important; overflow: hidden !important;
+  background: #fff !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 0 0 0 var(--c) !important; transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#basic-theme#basic-theme .competitions-list .flip-card-front:hover { transform: translateY(-5px) !important; box-shadow: 0 14px 0 -4px var(--c), 0 24px 40px rgba(0, 0, 0, 0.5) !important; }
+#basic-theme#basic-theme .competitions-list .flip-card-front::after { content: counter(rf, decimal-leading-zero); position: absolute; right: 340px; bottom: -22px; z-index: 0; pointer-events: none; color: rgba(0, 0, 0, 0.055); font: italic 900 170px/1 var(--head); font-stretch: 125%; }
+#basic-theme#basic-theme .competitions-list .card { flex: none !important; width: auto !important; height: auto !important; min-height: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+
+#basic-theme#basic-theme .competitions-list .cardLeft { position: relative; z-index: 1; display: flex !important; flex-wrap: wrap !important; align-items: flex-end; align-content: center; gap: 12px 40px; padding: 34px 30px 34px 36px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft > * { flex: 0 0 auto; margin: 0 !important; text-align: left !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft > h1, #basic-theme#basic-theme .competitions-list .cardLeft > app-message { flex: 0 0 100%; }
+#basic-theme#basic-theme .competitions-list .cardLeft > h1 { order: 0; display: block !important; padding: 0 !important; color: #000 !important; font: italic 900 clamp(26px, 3.3vw, 44px)/1.02 var(--head) !important; font-stretch: 125%; text-transform: uppercase !important; letter-spacing: -0.01em !important; overflow-wrap: anywhere; }
+#basic-theme#basic-theme .competitions-list .cardLeft > h1 :is(.mat-icon, hook) { display: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft > h1::after { content: ''; display: block; width: 70px; height: 7px; margin-top: 16px; background: var(--c); transform: skewX(-24deg); transition: width 0.35s ease; }
+#basic-theme#basic-theme .competitions-list .flip-card-front:hover .cardLeft > h1::after { width: 150px; }
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message { order: 5; font-size: 13px; font-weight: 600; color: #333; }
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message:not(:has(.message-content)) { display: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft > :is(hook, .break, .block-cut) { display: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft :is(.seat, .time, .name) { order: 2; display: block !important; padding: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft :is(.seat, .time, .name) > span { display: block !important; color: #7a7a7a !important; font: 800 11px/1.2 var(--body) !important; letter-spacing: 0.2em !important; text-transform: uppercase !important; margin: 0 0 5px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft :is(.seat, .time, .name) h2, #basic-theme#basic-theme .competitions-list .cardLeft :is(.seat, .time, .name) h2 * { color: #000 !important; font: italic 800 18px/1.2 var(--body) !important; font-stretch: 100%; margin: 0 !important; text-transform: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft :is(.seat, .time, .name) small { font-size: 12px !important; font-weight: 600 !important; color: #555 !important; }
+
+#basic-theme#basic-theme .competitions-list .cardRight { position: relative; z-index: 1; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: stretch !important; gap: 14px; box-sizing: border-box; padding: 30px 32px 30px 74px !important; background: linear-gradient(135deg, #21e1e8 0%, #0ec3cb 100%) !important; clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%); text-align: left; }
+#basic-theme#basic-theme .competitions-list .cardRight > * { margin: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number { text-align: left !important; padding: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number > span { display: block; color: #000 !important; font: 800 11px/1.2 var(--body) !important; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 6px; opacity: 0.8; }
+#basic-theme#basic-theme .competitions-list .cardRight .number h3 { margin: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .price-bloc * { color: #000 !important; font: italic 900 60px/1 var(--head) !important; font-stretch: 125%; justify-content: flex-start !important; letter-spacing: -0.02em; }
+#basic-theme#basic-theme .competitions-list .cardRight .price-bloc .mat-icon { font: 400 18px/1 'Material Icons' !important; opacity: 0.7; align-self: flex-start; margin-left: 6px; }
+#basic-theme#basic-theme .competitions-list .cardRight :is(.booking-fee-front-container, .booking-fee-front-container *, .price-end, .price-end *) { color: #063c40 !important; font: 600 12px/1.5 var(--body) !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center { padding: 0 !important; text-align: left !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center:empty, #basic-theme#basic-theme .competitions-list .cardRight > div:empty { display: none !important; }
+
+/* closed notice: black block with a pulsing cyan dot */
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel { display: block; position: relative; box-sizing: border-box; margin: 0 !important; padding: 16px 18px 16px 44px !important; background: #000 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #fff !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel::before { content: ''; position: absolute; left: 18px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--c); animation: rf-pulse 1.8s ease-out infinite; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel, #basic-theme#basic-theme .competitions-list .cardRight .message-panel * { color: #fff !important; font: italic 800 13px/1.3 var(--head) !important; font-stretch: 112%; letter-spacing: 0.08em; text-transform: uppercase; text-align: left !important; background: none; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel .mat-icon { display: none !important; }
+
+/* CTA when registration is open: big black button, shimmer, arrow nudge */
+#basic-theme#basic-theme .competitions-list .button { display: block !important; width: 100% !important; box-sizing: border-box; text-align: center; white-space: nowrap; background: #000 linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%) 160% 0 / 250% 100% no-repeat !important; color: #fff !important; border: 3px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; font: italic 900 17px/1.2 var(--head) !important; font-stretch: 125%; letter-spacing: 0.07em !important; text-transform: uppercase !important; padding: 18px 16px !important; animation: rf-shine 3.4s ease-in-out infinite; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important; }
+#basic-theme .competitions-list .button .mat-button-wrapper { color: #fff !important; display: inline-block; }
+#basic-theme .competitions-list .button .mat-button-wrapper::after { content: '\2192'; display: inline-block; margin-left: 12px; letter-spacing: 0; transition: transform 0.25s ease; }
+#basic-theme#basic-theme .competitions-list .button:hover { background-color: #fff !important; color: #000 !important; border-color: #fff !important; transform: translateY(-2px) !important; box-shadow: 0 6px 0 #000 !important; }
+#basic-theme .competitions-list .button:hover .mat-button-wrapper { color: #000 !important; }
+#basic-theme .competitions-list .button:hover .mat-button-wrapper::after { transform: translateX(8px); }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  #basic-theme#basic-theme .competitions-list .flip-card-front { grid-template-columns: minmax(0, 1fr) 280px; }
+  #basic-theme#basic-theme .competitions-list .flip-card-front::after { right: 270px; font-size: 120px; }
+  #basic-theme#basic-theme .competitions-list .cardRight { padding: 26px 22px 26px 62px !important; }
+  #basic-theme#basic-theme .competitions-list .cardRight .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .price-bloc * { font-size: 46px !important; }
+  #basic-theme#basic-theme .competitions-list .button { font-size: 14px !important; padding: 16px 10px !important; }
+}
+@media (max-width: 760px) {
+  #basic-theme#basic-theme .competitions-list > .cardWrap { margin-bottom: 26px !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card-front { grid-template-columns: minmax(0, 1fr); }
+  #basic-theme#basic-theme .competitions-list .flip-card-front::after { right: 14px; bottom: auto; top: 6px; font-size: 80px; }
+  #basic-theme#basic-theme .competitions-list .cardLeft { padding: 26px 20px 30px !important; gap: 10px 26px; }
+  #basic-theme#basic-theme .competitions-list .cardRight { padding: 36px 20px 22px !important; clip-path: polygon(0 20px, 100% 0, 100% 100%, 0 100%); margin-top: -14px !important; gap: 12px; }
+  #basic-theme#basic-theme .competitions-list .cardRight .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .price-bloc * { font-size: 46px !important; }
+  #basic-theme#basic-theme .competitions-list .button { font-size: 15px !important; padding: 16px 10px !important; }
+}
+
+/* ---- later steps: forms, basket, payment, confirmation (white cards on the black page) ---- */
+#basic-theme#basic-theme .competition-title, #basic-theme#basic-theme h2.competition-title { color: #fff !important; text-transform: uppercase; }
+#basic-theme a { color: #000 !important; font-weight: 700 !important; text-decoration: none !important; }
+#basic-theme a:hover { text-decoration: underline !important; }
+#basic-theme :is(.form-page, .cart-list, .select-payment-method, .custom-step, .confirmation-page) .card { background: #fff !important; color: #111 !important; border: 0 !important; border-radius: 0 !important; box-shadow: 8px 8px 0 var(--c) !important; }
+#basic-theme#basic-theme :is(.form-page, .cart-list, .select-payment-method, .custom-step, .confirmation-page) .card.cardTop { border-top: 0 !important; }
+#basic-theme .mat-raised-button.mat-accent, #basic-theme .mat-flat-button.mat-accent, #basic-theme .form-page .cardBottom button.mat-raised-button.mat-accent { background: var(--c) !important; color: #000 !important; border: 3px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; text-transform: uppercase !important; font-family: var(--head) !important; font-style: italic; font-weight: 900 !important; font-stretch: 112%; letter-spacing: 0.07em !important; font-size: 14px !important; padding: 6px 24px !important; transition: background 0.2s ease, color 0.2s ease !important; }
+#basic-theme .mat-raised-button.mat-accent .mat-button-wrapper { color: #000 !important; }
+#basic-theme .mat-raised-button.mat-accent:hover, #basic-theme .form-page .cardBottom button.mat-raised-button.mat-accent:hover { background: #000 !important; color: var(--c) !important; box-shadow: none !important; transform: none !important; }
+#basic-theme .mat-raised-button.mat-accent:hover .mat-button-wrapper { color: var(--c) !important; }
+#basic-theme .mat-raised-button.mat-accent[disabled] { background: #cfcfcf !important; border-color: #cfcfcf !important; color: #777 !important; }
+#basic-theme .mat-raised-button.mat-primary { background: #000 !important; color: #fff !important; border-radius: 0 !important; text-transform: uppercase !important; font-weight: 800 !important; letter-spacing: 0.08em !important; }
+#basic-theme .mat-raised-button.mat-primary:hover { background: var(--c) !important; color: #000 !important; }
+#basic-theme .mat-stroked-button, #basic-theme button.secondary { border-radius: 0 !important; border: 3px solid #000 !important; letter-spacing: 0.08em !important; background: transparent !important; color: #000 !important; text-transform: uppercase !important; font-weight: 800 !important; }
+#basic-theme .mat-stroked-button:hover, #basic-theme button.secondary:hover { background: #000 !important; color: var(--c) !important; }
+#basic-theme .mat-raised-button.mat-warn { background: #b3261e !important; color: #fff !important; border-radius: 0 !important; font-weight: 800 !important; }
+#basic-theme .mat-raised-button.mat-warn .mat-button-wrapper { color: #fff !important; }
+#basic-theme .quantity button, #basic-theme .product button.mat-raised-button, #basic-theme app-product button.mat-raised-button { min-width: 46px !important; width: 46px !important; height: 46px !important; padding: 0 !important; border-radius: 0 !important; font-size: 22px !important; box-shadow: none !important; }
+#basic-theme .mat-radio-button .mat-radio-label-content { color: #111 !important; }
+#basic-theme .mat-radio-button.mat-radio-checked { background: rgba(33, 225, 232, 0.28) !important; }
+#basic-theme .mat-radio-button.mat-radio-checked .mat-radio-label-content { color: #000 !important; font-weight: 800 !important; }
+#basic-theme .mat-option.mat-selected:not(.mat-option-multiple), #basic-theme .mat-option.mat-selected .mat-option-text { color: #000 !important; font-weight: 800 !important; }
+#basic-theme .mat-form-field-appearance-outline .mat-form-field-outline { color: #cfcfcf !important; }
+#basic-theme .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick { color: var(--focus) !important; }
+#basic-theme .mat-form-field.mat-focused .mat-form-field-label { color: var(--focus) !important; }
+#basic-theme .mat-form-field-ripple, #basic-theme .mat-form-field.mat-focused .mat-form-field-ripple { background-color: var(--focus) !important; }
+#basic-theme .mat-input-element { caret-color: var(--focus) !important; color: #111 !important; }
+#basic-theme .mat-form-field-appearance-outline .mat-form-field-flex { padding: 0 18px !important; }
+#basic-theme .mat-form-field-appearance-outline .mat-form-field-infix { padding: 18px 0 !important; }
+#basic-theme .mat-checkbox-checked.mat-accent .mat-checkbox-background, #basic-theme .mat-pseudo-checkbox-checked { background-color: #000 !important; }
+#basic-theme .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle { border-color: #000 !important; }
+#basic-theme .mat-radio-button.mat-accent .mat-radio-inner-circle { background-color: #000 !important; }
+#basic-theme .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb { background-color: #000 !important; }
+#basic-theme .mat-slide-toggle.mat-checked .mat-slide-toggle-bar { background-color: var(--accent-soft) !important; }
+#basic-theme .mat-step-header .mat-step-icon-selected, #basic-theme .mat-step-header .mat-step-icon-state-done { background-color: var(--c) !important; color: #000 !important; font-weight: 800; }
+#basic-theme .mat-progress-bar-fill::after { background-color: var(--c) !important; }
+#basic-theme .mat-progress-bar-buffer { background-color: var(--accent-soft) !important; }
+#basic-theme .mat-progress-spinner circle, #basic-theme .mat-spinner circle { stroke: var(--c) !important; }
+#basic-theme .mat-ink-bar { background-color: var(--c) !important; }
+#basic-theme .mat-badge-accent .mat-badge-content { background: var(--c) !important; color: #000 !important; font-weight: 800 !important; }
+#basic-theme button:focus-visible, #basic-theme a:focus-visible, #basic-theme input:focus-visible { outline: 3px solid var(--c) !important; outline-offset: 2px !important; }
+#basic-theme ::-webkit-scrollbar { width: 10px; height: 10px; }
+#basic-theme ::-webkit-scrollbar-track { background: #0b0b0b; }
+#basic-theme ::-webkit-scrollbar-thumb { background: var(--c); border-radius: 0; }
+#basic-theme .mat-form-field-label, #basic-theme .mat-select-placeholder, #basic-theme .mat-form-field-label .mat-placeholder-required, #basic-theme .mat-form-field-label span { color: #4a4a4a !important; }
+#basic-theme .mat-input-element::placeholder { color: #5a5a5a !important; opacity: 1 !important; }
+#basic-theme .mat-form-field.mat-form-field-invalid .mat-form-field-label, #basic-theme .mat-form-field.mat-form-field-invalid .mat-form-field-label span, #basic-theme .mat-error, #basic-theme mat-error { color: #b3261e !important; }
+#basic-theme .mat-form-field-appearance-outline.mat-form-field-invalid .mat-form-field-outline-thick { color: #b3261e !important; }
+
+/* ---- cookie banner ---- */
+.mat-dialog-container:has(.cookies-consent) { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.cookies-consent { background: #000 !important; color: #fff !important; border-top: 4px solid var(--c) !important; border-radius: 0 !important; }
+.cookies-consent :is(p, span, h1, h2, h3, div) { color: #fff !important; }
+.cookies-consent a { color: var(--c) !important; }
+
+/* ---- footer: outlined hashtag that fills cyan on hover, checkered edge, links ---- */
+#basic-theme footer { background: #000 !important; position: relative; z-index: 1 !important; margin-top: 70px; }
+#basic-theme footer::before { content: var(--hashtag); display: block; padding: 74px 16px 40px; text-align: center; background: #000 var(--flag) 0 0 / 48px 24px repeat-x; color: transparent; -webkit-text-stroke: 2px var(--c); font: italic 900 clamp(18px, 5.6vw, 150px)/1 var(--head); font-stretch: 125%; letter-spacing: -0.02em; transition: color 0.4s ease; white-space: nowrap; overflow: hidden; }
+#basic-theme footer:hover::before { color: var(--c); }
+#basic-theme footer .footer-container { position: relative !important; margin: 0 !important; padding: 26px 20px 40px !important; text-align: center !important; background: #000 !important; border-top: 0 !important; color: #9a9a9a !important; }
+#basic-theme#basic-theme footer .footer-container .terms a.footer-cgus-link { color: #fff !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; font-size: 12px !important; text-decoration: none !important; }
+#basic-theme#basic-theme footer .footer-container .terms a.footer-cgus-link:hover { color: var(--c) !important; }
+#basic-theme footer .footer-container :is(.footer-message, .footer-message *) { color: #9a9a9a !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* ======================================================================
+   v2 - restyle the "Group entries" homepage banner (message, page_competition)
+   and the shop line on the ticket. Message uses inline styles, so we
+   override with attribute selectors + !important.
+   ====================================================================== */
+@keyframes rf-stripe { from { background-position: 0 0; } to { background-position: 56px 0; } }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap:not(:has(img)) { animation: rf-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; margin: 0 0 40px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap .message-content { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+/* card */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="border-radius:12px"] { position: relative; overflow: hidden; background: #000 !important; border: 3px solid var(--c); border-radius: 0 !important; padding: 34px 40px 0 !important; margin: 0 !important; box-shadow: 12px 12px 0 var(--c); font-family: var(--body) !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="border-radius:12px"]::before { content: ''; position: absolute; right: -60px; top: -40px; width: 300px; height: 420px; background: var(--c); opacity: 0.09; transform: skewX(-24deg); pointer-events: none; }
+/* checker strip: navy cells -> black, animate drift */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap table:first-of-type { margin-bottom: 26px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap td[style*="#0b1d33"] { background-color: #000 !important; }
+/* pill */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="letter-spacing:2px"][style*="border-radius:20px"] { background: var(--c) !important; color: #000 !important; border-radius: 0 !important; padding: 7px 16px !important; font: italic 900 13px/1 var(--head) !important; font-stretch: 125%; letter-spacing: 0.2em !important; transform: skewX(-12deg); }
+/* headline */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:34px"] { position: relative; font: italic 900 clamp(34px, 5.6vw, 68px)/0.98 var(--head) !important; font-stretch: 125%; letter-spacing: -0.02em; margin-top: 18px !important; color: #fff !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:34px"]::first-line { color: var(--c); }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:16px"] { color: #d9d9d9 !important; font: 500 17px/1.55 var(--body) !important; max-width: 720px; margin-top: 16px !important; }
+/* steps */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap table[style*="margin-top:20px"] { margin-top: 28px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap td[style*="width:33%"] { padding: 0 24px 0 0 !important; vertical-align: top; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="border-radius:50%"] { width: 44px !important; height: 44px !important; line-height: 44px !important; border-radius: 0 !important; background: var(--c) !important; color: #000 !important; font: italic 900 22px/44px var(--head) !important; font-stretch: 125%; transform: skewX(-12deg); transition: transform 0.25s ease; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap td[style*="width:33%"]:hover div[style*="border-radius:50%"] { transform: skewX(-12deg) translateY(-4px); box-shadow: 0 6px 0 #fff; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="text-transform:uppercase"][style*="font-size:15px"] { color: #fff !important; font: italic 900 17px/1.15 var(--head) !important; font-stretch: 118%; margin-top: 14px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:13px"][style*="#b9d3df"] { color: #bdbdbd !important; font: 500 14px/1.55 var(--body) !important; margin-top: 6px !important; }
+/* divider, small print, footer line */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="height:1px"] { background: #2b2b2b !important; margin-top: 28px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:13px"][style*="#dbe9f0"] { color: #fff !important; font: 700 14px/1.5 var(--body) !important; margin-top: 18px !important; }
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="letter-spacing:2px"][style*="font-size:11px"] { color: var(--c) !important; font: italic 800 11px/1.3 var(--head) !important; font-stretch: 118%; letter-spacing: 0.22em !important; margin-top: 14px !important; }
+/* bottom bar: animated cyan/black racing stripes, bleeds to card edges */
+#basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="height:5px"] { height: 14px !important; margin: 28px -40px 0 !important; border-radius: 0 !important; background: repeating-linear-gradient(115deg, var(--c) 0 20px, #000 20px 28px) 0 0 / 56px 100% !important; animation: rf-stripe 1.4s linear infinite; }
+/* shop line under a ticket (bottom_ticket message) */
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message:has(.message-content):not(:has(div[style*="border-radius:10px"])) { order: 6; flex: 0 0 100%; margin-top: 4px !important; padding: 12px 16px !important; background: #000; border-left: 6px solid var(--c); }
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message:not(:has(div[style*="border-radius:10px"])) .message-content, #basic-theme#basic-theme .competitions-list .cardLeft > app-message:not(:has(div[style*="border-radius:10px"])) .message-content * { color: #fff !important; font: italic 800 14px/1.4 var(--head) !important; font-stretch: 112%; letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="border-radius:12px"] { padding: 26px 20px 0 !important; box-shadow: 7px 7px 0 var(--c); }
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap table[style*="margin-top:20px"] tr, #basic-theme#basic-theme .competitions-list > app-message.cardWrap td[style*="width:33%"] { display: block !important; width: auto !important; }
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap td[style*="width:33%"] { padding: 0 0 22px !important; }
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="height:5px"] { margin: 22px -20px 0 !important; }
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:16px"] { font-size: 15px !important; }
+  #basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="font-size:34px"] { font-size: clamp(22px, 6.4vw, 40px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { #basic-theme#basic-theme .competitions-list > app-message.cardWrap div[style*="height:5px"] { animation: none; } }
+
+/* ======================================================================
+   v3 - fixes: CTA label readable, ticket description card slimmed, tickets thinner
+   ====================================================================== */
+/* CTA label was black on black: a generic accent-button rule tied on specificity */
+#basic-theme#basic-theme .competitions-list a.button, #basic-theme#basic-theme .competitions-list a.button .mat-button-wrapper { color: #fff !important; }
+#basic-theme#basic-theme .competitions-list a.button .mat-button-wrapper::after { color: #fff !important; }
+#basic-theme#basic-theme .competitions-list a.button:hover, #basic-theme#basic-theme .competitions-list a.button:hover .mat-button-wrapper, #basic-theme#basic-theme .competitions-list a.button:hover .mat-button-wrapper::after { color: #000 !important; }
+/* ticket description card (message above the title): flat, compact, no navy box */
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message:has(div[style*="border-radius:10px"]) { order: 1; flex: 0 0 100%; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft > app-message .message-content:has(div[style*="border-radius:10px"]) { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft div[style*="border-radius:10px"] { background: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft div[style*="border-radius:10px"] div[style*="letter-spacing:2px"] { display: inline-block; background: var(--c) !important; color: #000 !important; font: italic 900 11px/1 var(--head) !important; font-stretch: 118%; letter-spacing: 0.14em !important; padding: 6px 10px !important; margin: 0 !important; transform: skewX(-10deg); }
+#basic-theme#basic-theme .competitions-list .cardLeft div[style*="border-radius:10px"] div[style*="font-size:22px"], #basic-theme#basic-theme .competitions-list .cardLeft div[style*="border-radius:10px"] div[style*="height:4px"] { display: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft div[style*="border-radius:10px"] div[style*="font-size:14px"] { color: #444 !important; font: normal 500 13px/1.5 var(--body) !important; text-transform: none !important; letter-spacing: 0 !important; max-width: 580px; margin: 10px 0 0 !important; }
+/* thinner tickets (desktop): narrower column, tighter padding, smaller type */
+@media (min-width: 1001px) {
+  #basic-theme#basic-theme .competitions-list { max-width: 960px !important; }
+  #basic-theme#basic-theme .competitions-list > .cardWrap { margin-bottom: 22px !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card-front { grid-template-columns: minmax(0, 1fr) 290px; }
+  #basic-theme#basic-theme .competitions-list .flip-card-front::after { right: 270px; bottom: -14px; font-size: 120px; }
+  #basic-theme#basic-theme .competitions-list .cardLeft { padding: 22px 24px 22px 30px !important; gap: 10px 30px; }
+  #basic-theme#basic-theme .competitions-list .cardLeft > h1 { font-size: clamp(22px, 2.5vw, 32px) !important; }
+  #basic-theme#basic-theme .competitions-list .cardLeft > h1::after { margin-top: 10px; height: 6px; width: 56px; }
+  #basic-theme#basic-theme .competitions-list .cardRight { padding: 20px 24px 20px 62px !important; gap: 10px; clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%); }
+  #basic-theme#basic-theme .competitions-list .cardRight .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .price-bloc * { font-size: 46px !important; }
+  #basic-theme#basic-theme .competitions-list .button { font-size: 15px !important; padding: 14px 12px !important; }
+  #basic-theme#basic-theme .competitions-list .cardRight .message-panel { padding: 13px 14px 13px 40px !important; }
+}
+
+/* ---- v3: header offset on inner pages + form section-header cards (messages with navy inline styles) ---- */
+mat-sidenav-content .content:not(:has(.competitions-list)) { padding-top: calc(var(--tb-h) + 26px) !important; }
+@keyframes rf-chk { from { background-position: 0 0; } to { background-position: 28px 0; } }
+#basic-theme#basic-theme div[style*="background-color:#0b1d33"][style*="border-radius:10px"] { background: #000 !important; border-radius: 0 !important; border-bottom: 6px solid var(--c) !important; padding: 20px 24px 22px !important; margin: 8px 0 14px !important; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.16); }
+#basic-theme#basic-theme div[style*="background-color:#0b1d33"][style*="border-radius:10px"] > div[style*="repeating-conic-gradient"] { height: 14px !important; background: var(--flag) 0 0 / 28px 14px repeat-x !important; animation: rf-chk 1.8s linear infinite; margin-bottom: 14px !important; }
+#basic-theme#basic-theme div[style*="background-color:#0b1d33"][style*="border-radius:10px"] > div[style*="font-size:12px"] { color: var(--c) !important; font: italic 800 11px/1.3 var(--head) !important; font-stretch: 118%; letter-spacing: 0.2em !important; }
+#basic-theme#basic-theme div[style*="background-color:#0b1d33"][style*="border-radius:10px"] > div[style*="font-size:26px"] { color: #fff !important; font: italic 900 28px/1.05 var(--head) !important; font-stretch: 125%; letter-spacing: -0.01em; margin-top: 6px !important; }
+#basic-theme#basic-theme div[style*="background-color:#0b1d33"][style*="border-radius:10px"] > div[style*="font-size:14px"] { color: #cfcfcf !important; font: 500 14px/1.5 var(--body) !important; margin-top: 8px !important; }
+@media (prefers-reduced-motion: reduce) { #basic-theme#basic-theme div[style*="repeating-conic-gradient"] { animation: none !important; } }
+/* focused text inputs: Material already draws the outline, drop the extra inner one */
+#basic-theme .mat-input-element:focus-visible, #basic-theme .mat-form-field input:focus-visible { outline: none !important; }
