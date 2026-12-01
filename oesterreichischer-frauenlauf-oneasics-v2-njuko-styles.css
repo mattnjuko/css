@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap');
+
+/* OneASICS opt-in blocks (insurance step AND the separate OneASICS step) - v2
+   Merges the banner, both tickboxes, the terms line and the consent notes into one contained card.
+   All original text is kept. Each block is a run of sibling fields, found from the banner image.
+   If the banner file name changes, update the img[src*=...] match used in every rule. */
+
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div {
+  background: #fff;
+  border-left: 1px solid #cfd4e6;
+  border-right: 1px solid #cfd4e6;
+  padding-left: 18px;
+  padding-right: 18px;
+  margin: 0;
+  display: flow-root;
+  font-family: 'Titillium Web', Roboto, sans-serif;
+}
+
+/* card top: logo + benefits band (banner cropped to the three benefits) */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) {
+  margin-top: 16px;
+  border-top: 1px solid #cfd4e6;
+  border-radius: 10px 10px 0 0;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"])::before {
+  content: '';
+  display: block;
+  width: 165px;
+  height: 32px;
+  margin: 0 0 14px;
+  background: url('data:image/png;base64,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') no-repeat left center / contain;
+}
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) .m-16-0,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) p { margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) p { overflow: hidden; border-radius: 8px; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1330 / 342;
+  object-fit: cover;
+  object-position: bottom;
+  border-radius: 8px;
+}
+
+/* empty spacer field between banner and first tickbox (insurance step only) */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) { display: none !important; }
+
+/* tickbox rows */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) mat-form-field,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) mat-form-field,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) mat-form-field,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) mat-form-field { display: block; width: 100%; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-wrapper { padding: 0 !important; margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-flex,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-flex,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-flex,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-flex { padding: 0 !important; margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-infix,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-infix,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-infix,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-infix { padding: 12px 0 !important; border-top: 0 !important; width: auto !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-outline,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-outline,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-outline,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-outline { display: none !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-subscript-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-subscript-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-subscript-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-subscript-wrapper { position: static !important; margin: 0 !important; padding: 0 0 8px !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .checkbox-display,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .checkbox-display,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .checkbox-display,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .checkbox-display { margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-checkbox-layout,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-checkbox-layout,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-layout,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-layout { align-items: flex-start !important; white-space: normal !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-checkbox-inner-container,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-checkbox-inner-container,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-inner-container,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-inner-container { margin: 3px 12px 0 0 !important; flex-shrink: 0; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-frame { border-color: #6b7390; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-invalid .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-invalid .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-invalid .mat-checkbox-frame,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-form-field-invalid .mat-checkbox-frame { border-color: #b3261e; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-checkbox-label,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-checkbox-label,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-label,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-label { font-size: 13px !important; line-height: 1.5 !important; color: #1a1f36 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-checkbox-label *,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-checkbox-label *,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-label *,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) .mat-checkbox-label * { font-size: inherit !important; line-height: inherit !important; color: inherit !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-infix,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-infix { padding-bottom: 4px !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) .mat-form-field-subscript-wrapper,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) .mat-form-field-subscript-wrapper { padding-bottom: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox),
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) { box-shadow: inset 0 1px 0 #e3e6f0; }
+
+/* terms line sits under the first tickbox, indented to align with its text */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div .m-16-0,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div .m-16-0 { margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div p,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div p { margin: 0 0 12px 28px !important; font-size: 12px !important; line-height: 1.5 !important; color: #4a5170 !important; }
+
+/* consent notes: card footer */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div {
+  box-shadow: inset 0 1px 0 #e3e6f0;
+  border-bottom: 1px solid #cfd4e6;
+  border-radius: 0 0 10px 10px;
+  padding-top: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div .m-16-0,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div .m-16-0 { margin: 0 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div p,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div p { margin: 0 0 8px !important; font-size: 12px !important; line-height: 1.5 !important; color: #4a5170 !important; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div p:last-child,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div p:last-child { margin-bottom: 0 !important; }
+
+/* links inside the card */
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div a { color: #233486 !important; text-decoration: underline; font-weight: 600; }
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) a,
+#basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) a { color: #233486 !important; text-decoration: underline; }
+
+@media (max-width: 600px) {
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]),
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox),
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox),
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div,
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div,
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox),
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox),
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div,
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) + div:has(> app-field:empty) + div:has(mat-checkbox) + div + div:has(mat-checkbox) + div { padding-left: 14px; padding-right: 14px; }
+  /* zoom the benefits band so its captions stay readable on phones */
+  #basic-theme .form .animated > div:has(img[src*="AW26-BANNER-OA"]) img { width: 140% !important; max-width: none !important; margin: -26.1% 0 0 -20%; aspect-ratio: auto; object-fit: fill; border-radius: 0; }
+}
