@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* Fun Colour Dash Lincoln 2027 - njuko entry page, v3 (2026-12-30: animated colour-run background that beats the edition's inline background. v2 2026-12-29: selectors raised to #basic-theme so the white ticket and other colours beat njuko's theme; price info icon fixed)
+   Look: colour-powder explosion. Bright powder clouds (pink, cyan, lime, orange, purple) on a soft white page,
+   white "t-shirt" tickets with a splash of colour per ticket, navy type (matches the navy in the event's own banner message),
+   chunky rounded headings (Baloo 2), friendly body text (Nunito).
+   Ticket colours: Adult = pink, Child = cyan, Family = sunshine orange/yellow. */
+
+:root {
+  --fcd-navy: #14316b;
+  --fcd-pink: #ff2d95;
+  --fcd-cyan: #17b3f2;
+  --fcd-lime: #c6ef1a;
+  --fcd-yellow: #ffd91a;
+  --fcd-orange: #ff8a00;
+  --fcd-purple: #9b4dff;
+  --fcd-ink: #1e2a44;
+  --fcd-rainbow: linear-gradient(90deg, #ff3b30, #ff9500, #ffd91a, #34c759, #17b3f2, #8e44ad, #e91e8c);
+  --fcd-head: 'Baloo 2', 'Trebuchet MS', Arial, sans-serif;
+  --fcd-body: 'Nunito', 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* ---------- page background: powder clouds (replaces the stock mountain-road photo) ---------- */
+html, body { background-color: #fffaf5 !important; }
+#basic-theme#basic-theme mat-sidenav-container {
+  background-color: #fffaf5 !important;
+  background-image:
+    radial-gradient(38vw 30vw at 6% 12%, rgba(255, 45, 149, 0.55), rgba(255, 45, 149, 0) 70%),
+    radial-gradient(34vw 28vw at 96% 8%, rgba(23, 179, 242, 0.55), rgba(23, 179, 242, 0) 70%),
+    radial-gradient(30vw 26vw at 92% 58%, rgba(198, 239, 26, 0.55), rgba(198, 239, 26, 0) 70%),
+    radial-gradient(36vw 30vw at 4% 70%, rgba(255, 138, 0, 0.5), rgba(255, 138, 0, 0) 70%),
+    radial-gradient(34vw 26vw at 55% 104%, rgba(155, 77, 255, 0.45), rgba(155, 77, 255, 0) 70%),
+    radial-gradient(22vw 18vw at 48% 38%, rgba(255, 217, 26, 0.28), rgba(255, 217, 26, 0) 70%) !important;
+  background-attachment: fixed !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+#basic-theme#basic-theme mat-sidenav-content, #basic-theme#basic-theme .mat-drawer-content { background: transparent !important; }
+#basic-theme, #basic-theme * { font-family: var(--fcd-body); }
+#basic-theme#basic-theme mat-icon, #basic-theme#basic-theme .material-icons { font-family: 'Material Icons' !important; }
+
+/* ---------- top bar: navy with a rainbow edge ---------- */
+#basic-theme#basic-theme .toolbar, #basic-theme#basic-theme .mat-toolbar { background: var(--fcd-navy) !important; color: #fff !important; box-shadow: none !important; border-bottom: 0 !important; position: relative; }
+#basic-theme#basic-theme .mat-toolbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px; background: var(--fcd-rainbow); z-index: 2; }
+#basic-theme#basic-theme .mat-toolbar a, #basic-theme#basic-theme .mat-toolbar button, #basic-theme#basic-theme .mat-toolbar span { color: #fff !important; font-family: var(--fcd-body) !important; font-weight: 800 !important; letter-spacing: 0.6px !important; }
+#basic-theme#basic-theme .mat-toolbar button.mat-stroked-button, #basic-theme#basic-theme .mat-toolbar .mat-stroked-button { border: 2px solid #fff !important; border-radius: 999px !important; }
+#basic-theme#basic-theme .footer-container, #basic-theme#basic-theme footer { background: var(--fcd-navy) !important; color: #fff !important; }
+#basic-theme#basic-theme .footer-container a, #basic-theme#basic-theme footer a { color: #fff !important; }
+
+/* ---------- banner messages (intro + Good to know): lift them off the page ---------- */
+#basic-theme#basic-theme .competitions-list > app-message { display: block !important; max-width: 780px !important; margin: 0 auto !important; float: none !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content { background: transparent !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content-body > div { box-shadow: 0 18px 40px rgba(20, 49, 107, 0.22) !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content-body > div * { font-family: var(--fcd-body) !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content-body > div > div:first-child > div:first-child { font-family: var(--fcd-head) !important; font-size: 38px !important; line-height: 1.05 !important; letter-spacing: 2px !important; }
+
+/* ---------- tickets ---------- */
+#basic-theme#basic-theme .competitions-list > .flip-card { float: none !important; max-width: 780px !important; width: 100% !important; margin: 0 auto 24px !important; padding: 0 12px !important; box-sizing: border-box !important; --fcd-c1: var(--fcd-pink); --fcd-c2: #ff7ac0; }
+#basic-theme#basic-theme .competitions-list > .flip-card[id$="18b5da"] { --fcd-c1: var(--fcd-cyan); --fcd-c2: #7ad8ff; }
+#basic-theme#basic-theme .competitions-list > .flip-card[id$="18b5ec"] { --fcd-c1: var(--fcd-orange); --fcd-c2: var(--fcd-yellow); }
+#basic-theme#basic-theme .competitions-list .flip-card-inner, #basic-theme#basic-theme .competitions-list .flip-card-front { background: transparent !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .flip-card-front { display: flex !important; align-items: stretch !important; filter: drop-shadow(0 16px 30px rgba(20, 49, 107, 0.2)); }
+
+/* left: white tee with a powder splash in the corner */
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft {
+  position: relative !important; overflow: hidden !important; flex: 1 1 auto !important; width: auto !important; max-width: none !important; margin: 0 !important;
+  background-color: #fff !important;
+  background-image: radial-gradient(180px 140px at 100% 0%, color-mix(in srgb, var(--fcd-c1) 32%, transparent), transparent 72%),
+                    radial-gradient(140px 110px at 0% 100%, color-mix(in srgb, var(--fcd-c2) 26%, transparent), transparent 72%) !important;
+  border: 0 !important; border-radius: 22px 0 0 22px !important; box-shadow: none !important; padding: 22px 24px 18px 28px !important;
+}
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(180deg, var(--fcd-c2), var(--fcd-c1)); }
+#basic-theme#basic-theme .competitions-list .cardLeft h1, #basic-theme#basic-theme .competitions-list .cardLeft h1 * { font-family: var(--fcd-head) !important; font-size: 30px !important; font-weight: 800 !important; line-height: 1.1 !important; color: var(--fcd-navy) !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft h1 mat-icon { font-family: 'Material Icons' !important; font-size: 26px !important; width: 26px !important; height: 26px !important; margin-right: 8px !important; color: var(--fcd-c1) !important; text-transform: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .seat > span, #basic-theme#basic-theme .competitions-list .cardLeft .time > span, #basic-theme#basic-theme .competitions-list .cardLeft .title > span:first-child { color: var(--fcd-c1) !important; font-weight: 800 !important; font-size: 11px !important; letter-spacing: 1.4px !important; text-transform: uppercase !important; filter: brightness(0.85); }
+#basic-theme#basic-theme .competitions-list .cardLeft h2, #basic-theme#basic-theme .competitions-list .cardLeft h2 * { color: var(--fcd-ink) !important; font-weight: 800 !important; font-size: 16px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft small { color: #6b7590 !important; font-weight: 600 !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .block-cut, #basic-theme#basic-theme .competitions-list .cardLeft .cut, #basic-theme#basic-theme .competitions-list .cardLeft .break { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .block-cut::before, #basic-theme#basic-theme .competitions-list .cardLeft .block-cut::after, #basic-theme#basic-theme .competitions-list .cardLeft .cut::before, #basic-theme#basic-theme .competitions-list .cardLeft .cut::after { display: none !important; }
+
+/* right: the colour panel */
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight {
+  position: relative !important; overflow: visible !important; flex: 0 0 240px !important; width: 240px !important; max-width: 240px !important; box-sizing: border-box !important;
+  background: linear-gradient(150deg, var(--fcd-c2) 0%, var(--fcd-c1) 75%) !important;
+  border: 0 !important; border-left: 3px dashed rgba(255, 255, 255, 0.85) !important; border-radius: 0 22px 22px 0 !important; box-shadow: none !important; padding: 18px 16px !important;
+}
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight .eye { display: none !important; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before, #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { content: ''; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: #fffaf5; z-index: 3; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before { top: -12px; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { bottom: -12px; }
+#basic-theme#basic-theme .competitions-list .cardRight .number { text-align: center !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number > span { display: block !important; color: #fff !important; font-weight: 800 !important; font-size: 12px !important; letter-spacing: 1.4px !important; text-transform: uppercase !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+#basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc * { font-family: var(--fcd-head) !important; font-size: 42px !important; font-weight: 800 !important; line-height: 1.05 !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center { width: 100% !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button {
+  display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 50px !important; box-sizing: border-box !important;
+  background: var(--fcd-navy) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: 0 8px 18px rgba(20, 49, 107, 0.3) !important;
+  font-family: var(--fcd-head) !important; font-weight: 800 !important; font-size: 17px !important; letter-spacing: 1px !important; text-transform: uppercase !important; transition: transform .15s ease, background .15s ease !important;
+}
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a *, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button * { color: #fff !important; font-family: var(--fcd-head) !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a:hover, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button:hover { background: #0b1f47 !important; transform: translateY(-2px) scale(1.02) !important; }
+/* "Registration is currently closed": soft white chip instead of the red alert box */
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel { background: rgba(255, 255, 255, 0.92) !important; border: 0 !important; border-radius: 14px !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel, #basic-theme#basic-theme .competitions-list .cardRight .message-panel * { color: var(--fcd-navy) !important; font-weight: 800 !important; }
+
+/* ---------- other pages: form, basket, payment ---------- */
+#basic-theme#basic-theme .card:not(.cardLeft):not(.cardRight) { border-radius: 20px !important; }
+#basic-theme#basic-theme .card.cardTop, #basic-theme#basic-theme .card-title { font-family: var(--fcd-head) !important; color: var(--fcd-navy) !important; }
+#basic-theme#basic-theme button.mat-raised-button.mat-accent, #basic-theme#basic-theme button.mat-raised-button.mat-primary, #basic-theme#basic-theme a.mat-raised-button.mat-accent {
+  background: var(--fcd-pink) !important; color: #fff !important; border-radius: 999px !important; font-family: var(--fcd-head) !important; font-weight: 800 !important; letter-spacing: 0.8px !important; box-shadow: 0 6px 14px rgba(255, 45, 149, 0.3) !important;
+}
+#basic-theme#basic-theme button.mat-raised-button.mat-accent *, #basic-theme#basic-theme button.mat-raised-button.mat-primary *, #basic-theme#basic-theme a.mat-raised-button.mat-accent * { color: #fff !important; }
+#basic-theme#basic-theme .cardBottom button.mat-raised-button:not(.mat-accent):not(.mat-primary) { background: #fff !important; color: var(--fcd-navy) !important; border: 2px solid var(--fcd-navy) !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 800 !important; }
+#basic-theme#basic-theme .mat-form-field-appearance-outline .mat-form-field-outline-thick { color: var(--fcd-cyan) !important; }
+#basic-theme#basic-theme .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle { border-color: var(--fcd-pink) !important; }
+#basic-theme#basic-theme .mat-radio-button.mat-accent .mat-radio-inner-circle, #basic-theme#basic-theme .mat-checkbox-checked.mat-accent .mat-checkbox-background { background-color: var(--fcd-pink) !important; }
+
+/* ---------- mobile: ticket halves stack ---------- */
+@media (max-width: 700px) {
+  #basic-theme#basic-theme .competitions-list .flip-card-front { flex-direction: column !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft { border-radius: 22px 22px 0 0 !important; padding: 20px 20px 14px 24px !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight { flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important; border-left: 0 !important; border-top: 3px dashed rgba(255, 255, 255, 0.85) !important; border-radius: 0 0 22px 22px !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before { top: -13px; left: -12px; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { top: -13px; bottom: auto; left: auto; right: -12px; }
+  #basic-theme#basic-theme .competitions-list .cardLeft h1, #basic-theme#basic-theme .competitions-list .cardLeft h1 * { font-size: 25px !important; }
+  #basic-theme#basic-theme .competitions-list > app-message .message-content-body > div > div:first-child > div:first-child { font-size: 30px !important; }
+  #basic-theme#basic-theme mat-sidenav-container {
+    background-image:
+      radial-gradient(70vw 50vw at 0% 6%, rgba(255, 45, 149, 0.5), rgba(255, 45, 149, 0) 70%),
+      radial-gradient(70vw 50vw at 100% 22%, rgba(23, 179, 242, 0.5), rgba(23, 179, 242, 0) 70%),
+      radial-gradient(70vw 50vw at 100% 70%, rgba(198, 239, 26, 0.5), rgba(198, 239, 26, 0) 70%),
+      radial-gradient(70vw 50vw at 0% 88%, rgba(255, 138, 0, 0.45), rgba(255, 138, 0, 0) 70%) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) { #basic-theme#basic-theme .competitions-list .cardRight .text-center a { transition: none !important; } }
+
+/* v2: the price "info" icon kept the heading font and showed as dots - restore the icon font */
+#basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc mat-icon.prices-tooltip { font-family: 'Material Icons' !important; font-size: 20px !important; width: 20px !important; height: 20px !important; line-height: 20px !important; margin-left: 6px !important; color: rgba(255, 255, 255, 0.9) !important; text-shadow: none !important; text-transform: none !important; letter-spacing: normal !important; cursor: pointer; }
+
+/* v2: njuko theme colours - primary was black, accent royal blue. Navy primary, pink accent (selected options, chips, checkboxes) */
+#basic-theme#basic-theme { --palette-primary-500: 20, 49, 107 !important; --palette-primary-700: 13, 33, 74 !important; --palette-accent-500: 255, 45, 149 !important; --palette-accent-100: 255, 214, 234 !important; }
+/* top and bottom of the form / basket / payment card: rainbow strip instead of the thick black border */
+#basic-theme#basic-theme .card.cardTop { border-top: 0 !important; position: relative !important; overflow: hidden !important; padding-top: 8px !important; }
+#basic-theme#basic-theme .card.cardTop::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--fcd-rainbow); }
+#basic-theme#basic-theme .card.cardBottom { border-bottom: 0 !important; position: relative !important; overflow: hidden !important; padding-bottom: 8px !important; }
+#basic-theme#basic-theme .card.cardBottom::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--fcd-rainbow); }
+#basic-theme#basic-theme .card.cardTop > h1, #basic-theme#basic-theme .card.cardTop > h2, #basic-theme#basic-theme .card.cardTop > .title, #basic-theme#basic-theme .card.cardTop > .title * { font-family: var(--fcd-head) !important; font-weight: 800 !important; font-size: 26px !important; color: var(--fcd-navy) !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+/* basket: Add participant = pink outline (Payment stays the solid pink action), Clear basket = small red outline */
+#basic-theme#basic-theme .cardBottom button.mat-raised-button.button-add { background: #fff !important; color: var(--fcd-pink) !important; border: 2px solid var(--fcd-pink) !important; box-shadow: none !important; }
+#basic-theme#basic-theme .cardBottom button.mat-raised-button.button-add * { color: var(--fcd-pink) !important; }
+#basic-theme#basic-theme .btn-action > button.mat-warn { background: transparent !important; color: #d93025 !important; border: 2px solid #d93025 !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 800 !important; }
+#basic-theme#basic-theme .btn-action > button.mat-warn * { color: #d93025 !important; }
+/* "This entry is for" choice cards: the selected card fills pink, so its radio dot turns white to stay visible */
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked { border-radius: 12px !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-outer-circle { border-color: #fff !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-inner-circle { background-color: #fff !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-label-content { color: #fff !important; font-weight: 800 !important; }
+
+/* =====================================================================
+   v3 (2026-12-30): animated colour-run background that always wins.
+   The edition sets an inline "background: ... !important" on mat-sidenav-container (purple), which no stylesheet can beat,
+   so the page background is now painted on two fixed layers (::before / ::after) that sit on top of it and under the content.
+   ::before = soft powder clouds drifting slowly; ::after = colour splats that burst in turn around the page edges.
+   Nothing blocks clicks; animation stops for visitors who prefer reduced motion.
+   ===================================================================== */
+#basic-theme#basic-theme mat-sidenav-container::before,
+#basic-theme#basic-theme mat-sidenav-container::after { content: '' !important; position: fixed !important; inset: 0 !important; pointer-events: none !important; z-index: 0 !important; display: block !important; }
+#basic-theme#basic-theme mat-sidenav-container > mat-sidenav-content { position: relative !important; z-index: 1 !important; background: transparent !important; }
+
+/* animated properties (background-position / background-size) are left without !important: an !important value would freeze the animation */
+/* drifting powder clouds on a soft white base */
+#basic-theme#basic-theme mat-sidenav-container::before {
+  background-color: #fffaf5 !important;
+  background-image:
+    radial-gradient(closest-side, rgba(255, 45, 149, 0.55), rgba(255, 45, 149, 0)),
+    radial-gradient(closest-side, rgba(23, 179, 242, 0.55), rgba(23, 179, 242, 0)),
+    radial-gradient(closest-side, rgba(198, 239, 26, 0.55), rgba(198, 239, 26, 0)),
+    radial-gradient(closest-side, rgba(255, 138, 0, 0.5), rgba(255, 138, 0, 0)),
+    radial-gradient(closest-side, rgba(155, 77, 255, 0.45), rgba(155, 77, 255, 0)),
+    radial-gradient(closest-side, rgba(255, 217, 26, 0.35), rgba(255, 217, 26, 0)) !important;
+  background-repeat: no-repeat !important;
+  background-size: 60vw 50vw, 55vw 45vw, 50vw 42vw, 58vw 48vw, 56vw 44vw, 40vw 32vw !important;
+  background-position: -14vw -10vw, 104vw -8vw, 108vw 62vh, -16vw 80vh, 50% 118vh, 48% 40%;
+  animation: fcdDrift 26s ease-in-out infinite alternate;
+}
+@keyframes fcdDrift {
+  0%   { background-position: -14vw -10vw, 104vw -8vw, 108vw 62vh, -16vw 80vh, 50% 118vh, 48% 40%; }
+  50%  { background-position: -6vw 4vh, 96vw 6vh, 100vw 50vh, -8vw 66vh, 40% 104vh, 56% 30%; }
+  100% { background-position: -18vw 14vh, 110vw 14vh, 112vw 76vh, -20vw 58vh, 62% 112vh, 42% 50%; }
+}
+
+/* colour splats bursting in turn (pink, cyan, lime, orange, purple) */
+#basic-theme#basic-theme mat-sidenav-container::after {
+  background-image:
+    radial-gradient(closest-side, rgba(255, 45, 149, 0.75) 0 35%, rgba(255, 45, 149, 0.35) 60%, rgba(255, 45, 149, 0)),
+    radial-gradient(closest-side, rgba(23, 179, 242, 0.75) 0 35%, rgba(23, 179, 242, 0.35) 60%, rgba(23, 179, 242, 0)),
+    radial-gradient(closest-side, rgba(198, 239, 26, 0.8) 0 35%, rgba(198, 239, 26, 0.35) 60%, rgba(198, 239, 26, 0)),
+    radial-gradient(closest-side, rgba(255, 138, 0, 0.75) 0 35%, rgba(255, 138, 0, 0.35) 60%, rgba(255, 138, 0, 0)),
+    radial-gradient(closest-side, rgba(155, 77, 255, 0.7) 0 35%, rgba(155, 77, 255, 0.3) 60%, rgba(155, 77, 255, 0)) !important;
+  background-repeat: no-repeat !important;
+  background-position: 6% 24%, 94% 18%, 93% 76%, 8% 82%, 95% 47% !important;
+  background-size: 0 0, 0 0, 0 0, 0 0, 0 0;
+  filter: blur(6px);
+  animation: fcdSplat 12s ease-out infinite;
+}
+@keyframes fcdSplat {
+  0%   { background-size: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  8%   { background-size: 40vmin 40vmin, 0 0, 0 0, 0 0, 0 0; }
+  20%  { background-size: 46vmin 46vmin, 0 0, 0 0, 0 0, 0 0; }
+  24%  { background-size: 0 0, 38vmin 38vmin, 0 0, 0 0, 0 0; }
+  38%  { background-size: 0 0, 44vmin 44vmin, 0 0, 0 0, 0 0; }
+  42%  { background-size: 0 0, 0 0, 40vmin 40vmin, 0 0, 0 0; }
+  56%  { background-size: 0 0, 0 0, 46vmin 46vmin, 0 0, 0 0; }
+  60%  { background-size: 0 0, 0 0, 0 0, 38vmin 38vmin, 0 0; }
+  74%  { background-size: 0 0, 0 0, 0 0, 44vmin 44vmin, 0 0; }
+  78%  { background-size: 0 0, 0 0, 0 0, 0 0, 40vmin 40vmin; }
+  94%  { background-size: 0 0, 0 0, 0 0, 0 0, 46vmin 46vmin; }
+  100% { background-size: 0 0, 0 0, 0 0, 0 0, 0 0; }
+}
+@media (max-width: 700px) {
+  #basic-theme#basic-theme mat-sidenav-container::after { background-position: 6% 18%, 94% 34%, 92% 70%, 8% 88%, 50% 98% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #basic-theme#basic-theme mat-sidenav-container::before, #basic-theme#basic-theme mat-sidenav-container::after { animation: none !important; }
+  #basic-theme#basic-theme mat-sidenav-container::after { background-size: 40vmin 40vmin, 26vmin 26vmin, 38vmin 38vmin, 26vmin 26vmin, 38vmin 38vmin !important; }
+}
