@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap');
+
+/* UKOCR Awards 2026 - njuko entry page, v1 (2026-12-31)
+   Look: the UKOCR / Farmyard Jam poster style. Black page with neon-yellow spray-paint speckle in the corners,
+   heavy italic condensed type (Barlow Condensed 900 italic), brush-stroke bands in neon yellow (#E4FF1A) and race red (#E8141B),
+   white type. Tickets: black with a neon edge and a neon-yellow price panel. */
+
+:root {
+  --uk-neon: #e4ff1a;
+  --uk-neon-d: #c8e000;
+  --uk-red: #e8141b;
+  --uk-black: #0a0a0a;
+  --uk-card: #141414;
+  --uk-line: rgba(255, 255, 255, 0.16);
+  --uk-head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --uk-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- page: black with neon spray-paint speckle (painted on fixed layers so it always replaces the stock photo) ---------- */
+html, body { background-color: var(--uk-black) !important; }
+#basic-theme#basic-theme mat-sidenav-container { background: var(--uk-black) !important; background-image: none !important; }
+#basic-theme#basic-theme mat-sidenav-container::before,
+#basic-theme#basic-theme mat-sidenav-container::after { content: '' !important; position: fixed !important; inset: 0 !important; pointer-events: none !important; z-index: 0 !important; display: block !important; }
+#basic-theme#basic-theme mat-sidenav-container > mat-sidenav-content { position: relative !important; z-index: 1 !important; background: transparent !important; }
+/* fine speckle, strongest in the corners (like the poster's spray edges) */
+#basic-theme#basic-theme mat-sidenav-container::before {
+  background-color: var(--uk-black) !important;
+  background-image:
+    radial-gradient(circle, rgba(228, 255, 26, 0.95) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgba(228, 255, 26, 0.7) 0.9px, transparent 1.4px),
+    radial-gradient(circle, rgba(228, 255, 26, 0.85) 2.2px, transparent 2.8px),
+    radial-gradient(circle, rgba(228, 255, 26, 0.9) 3.4px, transparent 4.2px) !important;
+  background-size: 11px 13px, 7px 9px, 23px 19px, 37px 29px !important;
+  background-position: 0 0, 3px 5px, 9px 2px, 17px 11px !important;
+  -webkit-mask-image: radial-gradient(30vmax 24vmax at 0% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 100% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 0% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 100% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%);
+          mask-image: radial-gradient(30vmax 24vmax at 0% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 100% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 0% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%), radial-gradient(30vmax 24vmax at 100% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%);
+}
+/* soft neon haze behind the speckle */
+#basic-theme#basic-theme mat-sidenav-container::after {
+  background-image:
+    radial-gradient(30vmax 22vmax at 0% 0%, rgba(228, 255, 26, 0.22), transparent 70%),
+    radial-gradient(30vmax 22vmax at 100% 0%, rgba(228, 255, 26, 0.18), transparent 70%),
+    radial-gradient(30vmax 22vmax at 0% 100%, rgba(228, 255, 26, 0.18), transparent 70%),
+    radial-gradient(30vmax 22vmax at 100% 100%, rgba(228, 255, 26, 0.22), transparent 70%) !important;
+}
+
+#basic-theme, #basic-theme * { font-family: var(--uk-body); }
+#basic-theme#basic-theme mat-icon, #basic-theme#basic-theme .material-icons { font-family: 'Material Icons' !important; font-style: normal !important; }
+
+/* ---------- top bar + footer ---------- */
+#basic-theme#basic-theme .toolbar, #basic-theme#basic-theme .mat-toolbar { background: #000 !important; color: #fff !important; box-shadow: 0 3px 0 var(--uk-neon) !important; border: 0 !important; }
+#basic-theme#basic-theme .mat-toolbar a, #basic-theme#basic-theme .mat-toolbar button, #basic-theme#basic-theme .mat-toolbar span { color: #fff !important; font-family: var(--uk-head) !important; font-weight: 800 !important; font-size: 15px !important; letter-spacing: 1px !important; text-transform: uppercase !important; }
+#basic-theme#basic-theme .mat-toolbar button.mat-stroked-button, #basic-theme#basic-theme .mat-toolbar .mat-stroked-button { border: 2px solid var(--uk-neon) !important; border-radius: 0 !important; color: var(--uk-neon) !important; }
+#basic-theme#basic-theme .mat-toolbar button.mat-stroked-button * { color: var(--uk-neon) !important; }
+#basic-theme#basic-theme .footer-container, #basic-theme#basic-theme footer { background: #000 !important; color: #fff !important; border-top: 3px solid var(--uk-neon) !important; }
+#basic-theme#basic-theme .footer-container a, #basic-theme#basic-theme footer a { color: var(--uk-neon) !important; }
+
+/* ---------- hero: poster title with a neon brush stroke underneath ---------- */
+#basic-theme#basic-theme .background { background: transparent !important; background-image: none !important; min-height: 0 !important; height: auto !important; }
+#basic-theme#basic-theme .background .gradient { background: none !important; }
+#basic-theme#basic-theme .background .container { padding: 46px 16px 6px !important; text-align: center !important; }
+#basic-theme#basic-theme .background h1 {
+  display: inline-block !important; position: relative !important; margin: 0 !important; padding: 0 0 18px !important;
+  font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; text-transform: uppercase !important;
+  font-size: clamp(44px, 8vw, 92px) !important; line-height: 0.92 !important; letter-spacing: 1px !important; color: #fff !important; text-shadow: none !important;
+}
+#basic-theme#basic-theme .background h1::after {
+  content: 'NOMINATED. CELEBRATED. UKOCR.'; display: block; margin: 14px auto 0; padding: 10px 26px 9px; width: fit-content; max-width: 100%;
+  background: var(--uk-neon); color: #000; font-family: var(--uk-head); font-weight: 900; font-style: italic; font-size: clamp(18px, 3vw, 30px); letter-spacing: 1px;
+  transform: skewX(-8deg) rotate(-1deg);
+  clip-path: polygon(2% 8%, 12% 0, 30% 6%, 52% 1%, 74% 7%, 92% 0, 100% 14%, 98% 52%, 100% 88%, 86% 100%, 64% 93%, 40% 100%, 18% 94%, 4% 100%, 0 80%, 3% 44%);
+}
+
+/* ---------- event message: hide the repeated title, date becomes a red brush stripe ---------- */
+#basic-theme#basic-theme .competitions-list > app-message { float: none !important; display: block !important; max-width: 760px !important; margin: 0 auto 10px !important; text-align: center !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-header-title { display: none !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-pills { display: flex !important; justify-content: center !important; padding: 0 !important; margin: 6px 0 18px !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-pill {
+  display: inline-flex !important; align-items: center !important; gap: 10px !important; padding: 10px 28px !important; border: 0 !important; border-radius: 0 !important;
+  background: var(--uk-red) !important; color: #fff !important; transform: skewX(-8deg) rotate(0.8deg);
+  clip-path: polygon(1% 10%, 14% 0, 40% 7%, 66% 0, 90% 6%, 100% 18%, 98% 60%, 100% 92%, 80% 100%, 52% 94%, 24% 100%, 3% 92%, 0 56%);
+}
+#basic-theme#basic-theme .competitions-list > app-message .message-pill span { font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 24px !important; letter-spacing: 0.6px !important; text-transform: uppercase !important; color: #fff !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-pill mat-icon { color: #fff !important; font-size: 24px !important; width: 24px !important; height: 24px !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content { background: rgba(20, 20, 20, 0.92) !important; border: 2px solid var(--uk-line) !important; border-radius: 0 !important; color: #fff !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list > app-message .message-content * { color: #fff !important; }
+
+/* ---------- tickets: black card, neon edge, neon price panel ---------- */
+#basic-theme#basic-theme .competitions-list > .flip-card { float: none !important; max-width: 760px !important; width: 100% !important; margin: 0 auto 22px !important; padding: 0 12px !important; box-sizing: border-box !important; }
+#basic-theme#basic-theme .competitions-list .flip-card-inner, #basic-theme#basic-theme .competitions-list .flip-card-front { background: transparent !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .flip-card-front { display: flex !important; align-items: stretch !important; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft {
+  position: relative !important; flex: 1 1 auto !important; width: auto !important; max-width: none !important; margin: 0 !important; overflow: hidden !important;
+  background: var(--uk-card) !important; border: 2px solid var(--uk-line) !important; border-right: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 22px 24px 18px 30px !important;
+}
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--uk-neon); }
+#basic-theme#basic-theme .competitions-list .cardLeft h1, #basic-theme#basic-theme .competitions-list .cardLeft h1 * { font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 32px !important; line-height: 1 !important; color: #fff !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft h1 mat-icon { font-family: 'Material Icons' !important; text-transform: none !important; letter-spacing: normal !important; color: var(--uk-neon) !important; font-size: 26px !important; width: 26px !important; height: 26px !important; margin-right: 8px !important; font-style: normal !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .seat > span, #basic-theme#basic-theme .competitions-list .cardLeft .time > span, #basic-theme#basic-theme .competitions-list .cardLeft .title > span:first-child { color: var(--uk-neon) !important; font-family: var(--uk-head) !important; font-weight: 800 !important; font-size: 13px !important; letter-spacing: 1.6px !important; text-transform: uppercase !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft h2, #basic-theme#basic-theme .competitions-list .cardLeft h2 * { color: #fff !important; font-family: var(--uk-head) !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: 0.4px !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft small { color: rgba(255, 255, 255, 0.6) !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft p, #basic-theme#basic-theme .competitions-list .cardLeft app-message, #basic-theme#basic-theme .competitions-list .cardLeft app-message * { color: rgba(255, 255, 255, 0.85) !important; font-family: var(--uk-body) !important; font-size: 14px !important; line-height: 1.5 !important; background: transparent !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .block-cut, #basic-theme#basic-theme .competitions-list .cardLeft .cut, #basic-theme#basic-theme .competitions-list .cardLeft .break { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+#basic-theme#basic-theme .competitions-list .cardLeft .block-cut::before, #basic-theme#basic-theme .competitions-list .cardLeft .block-cut::after, #basic-theme#basic-theme .competitions-list .cardLeft .cut::before, #basic-theme#basic-theme .competitions-list .cardLeft .cut::after { display: none !important; }
+
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight {
+  position: relative !important; overflow: visible !important; flex: 0 0 240px !important; width: 240px !important; max-width: 240px !important; box-sizing: border-box !important;
+  background: var(--uk-neon) !important; border: 0 !important; border-left: 3px dashed #000 !important; border-radius: 0 !important; box-shadow: none !important; padding: 18px 16px !important;
+}
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight .eye { display: none !important; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before, #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { content: ''; position: absolute; left: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--uk-black); z-index: 3; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before { top: -12px; }
+#basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { bottom: -12px; }
+#basic-theme#basic-theme .competitions-list .cardRight .number { text-align: center !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number > span { display: block !important; color: #000 !important; font-family: var(--uk-head) !important; font-weight: 800 !important; font-size: 14px !important; letter-spacing: 1.5px !important; text-transform: uppercase !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc, #basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc * { font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 52px !important; line-height: 1 !important; color: #000 !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number .price-bloc mat-icon { font-family: 'Material Icons' !important; font-style: normal !important; font-size: 20px !important; width: 20px !important; height: 20px !important; line-height: 20px !important; margin-left: 6px !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .number .price-end, #basic-theme#basic-theme .competitions-list .cardRight .number .price-end *, #basic-theme#basic-theme .competitions-list .cardRight app-message * { color: #000 !important; font-family: var(--uk-body) !important; font-style: normal !important; font-weight: 600 !important; font-size: 12px !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center { width: 100% !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button {
+  display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 52px !important; box-sizing: border-box !important;
+  background: #000 !important; color: var(--uk-neon) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: skewX(-8deg);
+  font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 22px !important; letter-spacing: 1px !important; text-transform: uppercase !important; transition: background .15s ease, color .15s ease !important;
+}
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a *, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button * { color: var(--uk-neon) !important; font-family: var(--uk-head) !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a:hover, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button:hover { background: var(--uk-red) !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .text-center a:hover *, #basic-theme#basic-theme .competitions-list .cardRight .text-center button.mat-raised-button:hover * { color: #fff !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel { background: #000 !important; border: 0 !important; border-radius: 0 !important; }
+#basic-theme#basic-theme .competitions-list .cardRight .message-panel, #basic-theme#basic-theme .competitions-list .cardRight .message-panel * { color: var(--uk-neon) !important; font-family: var(--uk-head) !important; font-weight: 800 !important; font-size: 16px !important; }
+
+/* ---------- form, basket, payment: white card with a neon/black top, poster buttons ---------- */
+#basic-theme#basic-theme { --palette-primary-500: 10, 10, 10 !important; --palette-primary-700: 0, 0, 0 !important; --palette-accent-500: 232, 20, 27 !important; --palette-accent-100: 255, 214, 216 !important; }
+#basic-theme#basic-theme .card.cardTop { border-top: 0 !important; border-radius: 0 !important; position: relative !important; overflow: hidden !important; padding-top: 10px !important; }
+#basic-theme#basic-theme .card.cardTop::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--uk-neon) 0 14px, #000 14px 28px); }
+#basic-theme#basic-theme .card.cardBottom { border-bottom: 0 !important; border-radius: 0 !important; position: relative !important; overflow: hidden !important; padding-bottom: 10px !important; }
+#basic-theme#basic-theme .card.cardBottom::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--uk-neon) 0 14px, #000 14px 28px); }
+#basic-theme#basic-theme .card.cardTop > h1, #basic-theme#basic-theme .card.cardTop > h2, #basic-theme#basic-theme .card.cardTop > .title, #basic-theme#basic-theme .card.cardTop > .title * { font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 30px !important; color: #000 !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+#basic-theme#basic-theme button.mat-raised-button.mat-accent, #basic-theme#basic-theme button.mat-raised-button.mat-primary, #basic-theme#basic-theme a.mat-raised-button.mat-accent {
+  background: var(--uk-neon) !important; color: #000 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  font-family: var(--uk-head) !important; font-weight: 900 !important; font-style: italic !important; font-size: 18px !important; letter-spacing: 1px !important; text-transform: uppercase !important;
+}
+#basic-theme#basic-theme button.mat-raised-button.mat-accent *, #basic-theme#basic-theme button.mat-raised-button.mat-primary *, #basic-theme#basic-theme a.mat-raised-button.mat-accent * { color: #000 !important; font-family: var(--uk-head) !important; }
+#basic-theme#basic-theme .cardBottom button.mat-raised-button:not(.mat-accent):not(.mat-primary) { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; font-family: var(--uk-head) !important; font-weight: 800 !important; font-size: 17px !important; text-transform: uppercase !important; }
+#basic-theme#basic-theme .cardBottom button.mat-raised-button.button-add { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+#basic-theme#basic-theme .cardBottom button.mat-raised-button.button-add * { color: #000 !important; }
+#basic-theme#basic-theme .btn-action > button.mat-warn { background: transparent !important; color: var(--uk-red) !important; border: 2px solid var(--uk-red) !important; border-radius: 0 !important; box-shadow: none !important; font-weight: 700 !important; }
+#basic-theme#basic-theme .btn-action > button.mat-warn * { color: var(--uk-red) !important; }
+#basic-theme#basic-theme .mat-form-field-appearance-outline .mat-form-field-outline-thick { color: #000 !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-outer-circle { border-color: #fff !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-inner-circle { background-color: #fff !important; }
+#basic-theme#basic-theme .registering-someone-else .mat-radio-button.mat-radio-checked .mat-radio-label-content { color: #fff !important; font-weight: 700 !important; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 700px) {
+  #basic-theme#basic-theme .competitions-list .flip-card-front { flex-direction: column !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardLeft { border-right: 2px solid var(--uk-line) !important; border-bottom: 0 !important; padding: 20px 18px 16px 26px !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight { flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important; border-left: 0 !important; border-top: 3px dashed #000 !important; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::before { top: -13px; left: -12px; }
+  #basic-theme#basic-theme .competitions-list .flip-card .card.cardRight::after { top: -13px; bottom: auto; left: auto; right: -12px; }
+  #basic-theme#basic-theme .competitions-list .cardLeft h1, #basic-theme#basic-theme .competitions-list .cardLeft h1 * { font-size: 27px !important; }
+  #basic-theme#basic-theme .background .container { padding-top: 30px !important; }
+  #basic-theme#basic-theme .competitions-list > app-message .message-pill span { font-size: 20px !important; }
+}
